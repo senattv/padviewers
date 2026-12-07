@@ -12,8 +12,8 @@
   height: 920px;
   box-sizing: border-box;
   overflow: hidden;
-  background-color: #21162c;
-  background-image: url("https://raw.githubusercontent.com/senattv/padviewers/refs/heads/main/hori-juri/hori-fighting-commander-octa-juri-product.png") !important;
+  background-color: transparent !important;
+  background-image: url("https://raw.githubusercontent.com/senattv/padviewers/refs/heads/main/hori-juri/hori-juri-vectorized.png") !important;
   background-repeat: no-repeat;
   background-position: center;
   background-size: 100% 100% !important;
@@ -30,7 +30,8 @@
 }
 
 .custom.disconnected {
-  filter: saturate(.72);
+  filter: grayscale(1);
+  opacity: .48;
 }
 
 .custom.disconnected div {
@@ -147,7 +148,7 @@
   height: 62px;
   box-sizing: border-box;
   border: 2px solid #604b67;
-  border-radius: 50%;
+  border-radius: 0%;
   background: #2b2033;
   box-shadow: none;
   color: #a892ad;
@@ -195,7 +196,7 @@
    right-stick element. */
 .custom .sticks {
   position: absolute;
-  top: 148px;
+  top: 128px;
   left: 176px;
   width: 110px;
   height: 110px;
@@ -251,7 +252,7 @@
 
 .custom .face.up,
 .custom .face.down {
-  left: 39px;
+  left: 29px;
   width: 30px;
   height: 39px;
 }
@@ -321,6 +322,7 @@
 
 .custom .start {
   float: right;
+  left: 10px;
 }
 
 .custom .back::after { content: "SHARE"; }
@@ -389,7 +391,7 @@
 }
 
 .custom .bumpers {
-  top: 350px;
+  top: 315px;
   left: 0;
   width: 920px;
   height: 200px;
@@ -404,8 +406,8 @@
 
 .custom .bumper,
 .custom .button {
-  width: 66px;
-  height: 66px;
+  width: 58px;
+  height: 58px;
   border: 2px solid transparent;
   border-radius: 50%;
   background: transparent;
@@ -415,14 +417,14 @@
 }
 
 .custom .bumper.left {
-  top: 68px;
-  left: 694px;
+  top: 73px;
+  left: 700px;
   transform: none;
 }
 
 .custom .bumper.right {
-  top: 18px;
-  left: 652px;
+  top: 19px;
+  left: 657px;
   transform: none;
 }
 
@@ -431,13 +433,14 @@
   content: "";
 }
 
-.custom .button.x { top: 408px; left: 540px; }
-.custom .button.y { top: 360px; left: 597px; }
-.custom .button.b { top: 421px; left: 632px; }
-.custom .button.a { top: 471px; left: 581px; }
+.custom .button.x { top: 412px; left: 544px; }
+.custom .button.y { top: 366px; left: 594px; }
+.custom .button.b { top: 420px; left: 635px; }
+.custom .button.a { top: 469px; left: 585px; }
 
 .custom .bumper.pressed,
 .custom .button.pressed {
+  transform: none;
   border-color: #ffe0f3;
   background: #e84ca944;
   color: transparent;
@@ -459,7 +462,7 @@
   box-shadow: none;
 }
 
-.custom .stick.left { top: 0; left: 0; }
+.custom .stick.left { top: -19px; left: 8px; }
 .custom .stick.right { display: block; top: 0; left: 168px; }
 
 .custom .stick.pressed {
@@ -487,41 +490,42 @@
 .custom .face.down {
   left: 54px;
   width: 42px;
-  height: 52px;
-}
-
-.custom .face.up { top: 4px; }
-.custom .face.down { bottom: 4px; }
-
-.custom .face.left,
-.custom .face.right {
-  top: 54px;
-  width: 52px;
   height: 42px;
 }
 
-.custom .face.left { left: 4px; }
-.custom .face.right { right: 4px; }
+.custom .face.up { top: 17px; }
+.custom .face.down { bottom: 21px; }
+
+.custom .face.left,
+.custom .face.right {
+  top: 52px;
+  width: 42px;
+  height: 42px;
+}
+
+.custom .face.left { left: 22px; }
+.custom .face.right { right: 20px; }
 
 .custom .face.pressed {
+  transform: none;
   border-color: #ffe0f3;
   background: #e84ca944;
   box-shadow: 0 0 16px #f254bb;
 }
 
 .custom .arrows {
-  top: 365px;
-  left: 370px;
-  width: 176px;
-  height: 48px;
+  top: 367px;
+  left: 379px;
+  width: 153px;
+  height: 26px;
 }
 
 .custom .back,
 .custom .start {
-  width: 72px;
-  height: 34px;
+  width: 38px;
+  height: 22px;
   border: 2px solid transparent;
-  border-radius: 14px;
+  border-radius: 11px;
   background: transparent;
   color: transparent;
   font-size: 0;
@@ -534,6 +538,7 @@
 
 .custom .back.pressed,
 .custom .start.pressed {
+  transform: none;
   border-color: #ff9bd5;
   background: #e84ca944;
   box-shadow: 0 0 16px #f254bb;
@@ -579,4 +584,118 @@
 
 .custom .stick.left.pressed .stick-cap {
   filter: drop-shadow(0 0 5px #f254bb88);
+}
+
+/* GamePadViewer provides a stick span, not the inline SVG used by preview.html.
+   Draw the same cap as a pseudo-element so it follows GPV's moving stick span. */
+.controller.custom[id^="gamepad-"] .stick.left::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  z-index: 2;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCA4MCI+PGRlZnM+PHJhZGlhbEdyYWRpZW50IGlkPSJmIiBjeD0iMzQlIiBjeT0iMjclIiByPSI3NSUiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzU2NTc1YiIvPjxzdG9wIG9mZnNldD0iLjQyIiBzdG9wLWNvbG9yPSIjMzQzNTM4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTcxODFhIi8+PC9yYWRpYWxHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9InIiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM2ODY2NmEiLz48c3RvcCBvZmZzZXQ9Ii41IiBzdG9wLWNvbG9yPSIjMjgyODJiIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTAxMTEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iNDAiIGN5PSI0MSIgcj0iMzYiIGZpbGw9IiMwODA5MGIiIGZpbGwtb3BhY2l0eT0iLjgiLz48Y2lyY2xlIGN4PSI0MCIgY3k9IjM5IiByPSIzNCIgZmlsbD0idXJsKCNyKSIgc3Ryb2tlPSIjNzc3Mjc4IiBzdHJva2Utd2lkdGg9IjEuNSIvPjxjaXJjbGUgY3g9IjQwIiBjeT0iMzgiIHI9IjI5IiBmaWxsPSJ1cmwoI2YpIiBzdHJva2U9IiMxNzE3MTkiIHN0cm9rZS13aWR0aD0iMiIvPjxlbGxpcHNlIGN4PSIzMiIgY3k9IjI3IiByeD0iMTMiIHJ5PSI1IiBmaWxsPSIjYTVhMWE3IiBmaWxsLW9wYWNpdHk9Ii4xMyIvPjxjaXJjbGUgY3g9IjQwIiBjeT0iMzgiIHI9IjE4IiBmaWxsPSJub25lIiBzdHJva2U9IiMxMTEyMTQiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2Utb3BhY2l0eT0iLjcyIi8+PC9zdmc+") center / contain no-repeat;
+  pointer-events: none;
+}
+
+.controller.custom[id^="gamepad-"] .stick.left.pressed::before {
+  filter: brightness(1.15) drop-shadow(0 0 5px #f254bb88);
+}
+
+.custom .start {
+  position: relative;
+  left: 1px;
+}
+
+/* Local preview artwork and hit-area alignment. The #controller id keeps these
+   square-image coordinates scoped to preview.html, not the live GPV skin. */
+#controller.custom {
+  background-image: none !important;
+}
+
+#controller.custom .controller-background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+#controller.custom > .triggers,
+#controller.custom > .bumpers,
+#controller.custom > .abxy,
+#controller.custom > .sticks,
+#controller.custom > .dpad,
+#controller.custom > .arrows,
+#controller.custom > .quadrant {
+  z-index: 1;
+}
+
+#controller.custom .dpad {
+  top: 336px;
+  left: 170px;
+}
+
+#controller.custom .sticks {
+  top: 464px;
+  left: 291px;
+}
+
+#controller.custom .stick.left {
+  top: -19px;
+  left: 7px;
+}
+
+#controller.custom .stick.right {
+  top: -3px;
+  left: 169px;
+}
+
+#controller.custom .stick.left::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: -7px;
+  left: -7px;
+  width: 94px;
+  height: 94px;
+  border: 2px solid #111521;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 46%, #11141d 0 58%, #171a26 72%, #090b12 100%);
+  box-shadow: inset 0 3px 10px #000c, 0 0 0 3px #202231;
+  pointer-events: none;
+}
+
+#controller.custom .stick.left .stick-cap {
+  inset: 4px;
+  z-index: 1;
+  width: 72px;
+  height: 72px;
+}
+
+#controller.custom .button.x { top: 412px; left: 543px; }
+#controller.custom .button.y { top: 364.5px; left: 594px; }
+#controller.custom .button.b { top: 419px; left: 636.5px; }
+#controller.custom .button.a { top: 466px; left: 586px; }
+
+#controller.custom .bumper.right {
+  top: 18px;
+  left: 656.5px;
+}
+
+#controller.custom .bumper.left {
+  top: 73px;
+  left: 699px;
+}
+
+/* Local-preview-only input feedback for the shoulder triggers. */
+#controller.custom .trigger.pressed {
+  opacity: 1;
+  filter: brightness(1.5);
+  transform: translateY(3px);
 }
