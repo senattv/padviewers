@@ -1,0 +1,582 @@
+/*
+ * GamepadViewer custom skin: Hori Fighting Commander OCTA — Juri-inspired.
+ *
+ * Add this file as the GamepadViewer custom CSS URL. The controller artwork is
+ * the public PNG; live inputs are GamepadViewer's HTML controls layered above it.
+ */
+
+.controller.custom {
+  /* Keep GamepadViewer's absolute, viewport-centered controller positioning. */
+  position: absolute;
+  width: 920px;
+  height: 920px;
+  box-sizing: border-box;
+  overflow: hidden;
+  background-color: #21162c;
+  background-image: url("https://raw.githubusercontent.com/senattv/padviewers/refs/heads/main/hori-juri/hori-fighting-commander-octa-juri-product.png") !important;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100% !important;
+}
+
+/* GPV sets an invalid scale() when the URL has no `sc` parameter. Explicitly
+   center its controller so that the invalid inline transform cannot offset it. */
+.controller.custom[id^="gamepad-"] {
+  top: 50%;
+  left: 50%;
+  margin: 0 !important;
+  transform: translate(-50%, -50%) !important;
+  transform-origin: center center !important;
+}
+
+.custom.disconnected {
+  filter: saturate(.72);
+}
+
+.custom.disconnected div {
+  display: none;
+}
+
+/* Shoulder controls (L2/R2); the OCTA's L1/R1 are mapped into the six-button
+   face layout below, alongside the four standard face-button inputs. */
+.custom .triggers {
+  position: absolute;
+  top: 62px;
+  left: 222px;
+  width: 476px;
+  height: 38px;
+}
+
+.custom .trigger {
+  width: 126px;
+  height: 30px;
+  border: 2px solid #735b7b;
+  border-radius: 8px 8px 14px 14px;
+  box-sizing: border-box;
+  background: #30243a;
+  opacity: .2;
+  transition: filter 100ms ease, opacity 100ms ease, box-shadow 100ms ease;
+}
+
+.custom .trigger.pressed {
+  opacity: 1;
+  filter: brightness(1.7);
+  box-shadow: 0 0 16px #f254bb, inset 0 0 8px #ffc8e9;
+}
+
+.custom .trigger.left {
+  float: left;
+}
+
+.custom .trigger.right {
+  float: right;
+}
+
+.custom .trigger-button.left,
+.custom .trigger-button.right {
+  display: none;
+}
+
+.custom .bumpers {
+  position: absolute;
+  top: 214px;
+  left: 604px;
+  width: 218px;
+  height: 136px;
+}
+
+.custom .bumper {
+  position: absolute;
+  margin: 0;
+  width: 62px;
+  height: 62px;
+  box-sizing: border-box;
+  border: 2px solid #604b67;
+  border-radius: 50%;
+  background: #2b2033;
+  box-shadow: none;
+  color: #a892ad;
+  font: 700 12px/56px system-ui, sans-serif;
+  text-align: center;
+  text-shadow: 0 1px 2px #35102c;
+  transition: filter 80ms ease, transform 80ms ease, box-shadow 80ms ease;
+}
+
+.custom .bumper.left {
+  top: 72px;
+  left: 156px;
+  transform: scale(.86);
+}
+
+.custom .bumper.right {
+  top: 0;
+  left: 156px;
+  transform: scale(.86);
+}
+
+.custom .bumper.left::after {
+  content: "L1";
+}
+
+.custom .bumper.right::after {
+  content: "R1";
+}
+
+.custom .bumper.pressed {
+  filter: brightness(1.2);
+  transform: translateY(3px) scale(.86);
+  border-color: #ffe0f3;
+  background: #e84ca9;
+  color: #fff;
+  box-shadow: 0 0 18px #f254bb, inset 0 0 8px #ffc8e9;
+}
+
+/* Six-button OCTA face: X / Y / R1 over A / B / L1. */
+.custom .abxy {
+  position: absolute;
+  top: 214px;
+  left: 604px;
+  width: 218px;
+  height: 136px;
+}
+
+.custom .button {
+  position: absolute;
+  margin: 0;
+  width: 62px;
+  height: 62px;
+  box-sizing: border-box;
+  border: 2px solid #604b67;
+  border-radius: 50%;
+  background: #2b2033;
+  box-shadow: none;
+  color: #a892ad;
+  font: 700 20px/56px system-ui, sans-serif;
+  text-align: center;
+  text-shadow: 0 1px 2px #35102c;
+  transition: filter 80ms ease, transform 80ms ease, box-shadow 80ms ease;
+}
+
+.custom .button.x {
+  top: 0;
+  left: 0;
+}
+
+.custom .button.y {
+  top: 0;
+  left: 78px;
+}
+
+.custom .button.b {
+  top: 72px;
+  left: 0;
+}
+
+.custom .button.a {
+  top: 72px;
+  left: 78px;
+}
+
+.custom .button.x::after { content: "X"; }
+.custom .button.y::after { content: "Y"; }
+.custom .button.b::after { content: "B"; }
+.custom .button.a::after { content: "A"; }
+
+.custom .button.pressed {
+  filter: brightness(1.2);
+  transform: translateY(3px);
+  border-color: #ffe0f3;
+  background: #e84ca9;
+  color: #fff;
+  box-shadow: 0 0 18px #f254bb, inset 0 0 8px #ffc8e9;
+}
+
+/* OCTA has one analog stick. Retain the live left stick and omit the unused
+   right-stick element. */
+.custom .sticks {
+  position: absolute;
+  top: 148px;
+  left: 176px;
+  width: 110px;
+  height: 110px;
+}
+
+.custom .stick {
+  position: absolute;
+  width: 92px;
+  height: 92px;
+  box-sizing: border-box;
+  border: 5px solid #66566d;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, #403447, #211a28 68%);
+  box-shadow: inset 0 3px 8px #0e0a13;
+}
+
+.custom .stick.left {
+  top: 0;
+  left: 0;
+}
+
+.custom .stick.right {
+  display: none;
+}
+
+.custom .stick.pressed {
+  border-color: #ff9bd5;
+  background: radial-gradient(circle at 35% 28%, #c34c99, #542449 68%);
+  box-shadow: 0 0 18px #f254bb, inset 0 0 8px #ffc8e9;
+}
+
+/* OCTA's eight-way circular D-pad. */
+.custom .dpad {
+  position: absolute;
+  top: 290px;
+  left: 190px;
+  width: 112px;
+  height: 112px;
+  border: 3px solid #876d8f;
+  border-radius: 50%;
+  background: radial-gradient(circle, #32263b 0 34%, #17111e 36% 100%);
+  box-shadow: inset 0 2px 8px #09070d, 0 2px 0 #b18caf;
+}
+
+.custom .face {
+  position: absolute;
+  margin: 0;
+  box-sizing: border-box;
+  border: 2px solid #62516a;
+  background: #302638;
+  box-shadow: none;
+}
+
+.custom .face.up,
+.custom .face.down {
+  left: 39px;
+  width: 30px;
+  height: 39px;
+}
+
+.custom .face.up {
+  top: 5px;
+  border-radius: 10px 10px 3px 3px;
+}
+
+.custom .face.down {
+  bottom: 5px;
+  border-radius: 3px 3px 10px 10px;
+}
+
+.custom .face.left,
+.custom .face.right {
+  top: 39px;
+  width: 39px;
+  height: 30px;
+}
+
+.custom .face.left {
+  left: 5px;
+  border-radius: 10px 3px 3px 10px;
+}
+
+.custom .face.right {
+  right: 5px;
+  border-radius: 3px 10px 10px 3px;
+}
+
+.custom .face.pressed {
+  filter: brightness(1.2);
+  transform: translateY(2px);
+  border-color: #ffe0f3;
+  background: #e84ca9;
+  box-shadow: 0 0 16px #f254bb, inset 0 0 8px #ffc8e9;
+}
+
+/* Menu / share controls and player indicator. */
+.custom .arrows {
+  position: absolute;
+  top: 397px;
+  left: 376px;
+  width: 168px;
+  height: 34px;
+}
+
+.custom .back,
+.custom .start {
+  margin: 0;
+  width: 58px;
+  height: 24px;
+  border: 1px solid #62516a;
+  border-radius: 12px;
+  box-sizing: border-box;
+  background: #2b2033;
+  color: #a892ad;
+  font: 700 8px/20px system-ui, sans-serif;
+  text-align: center;
+  box-shadow: none;
+}
+
+.custom .back {
+  float: left;
+}
+
+.custom .start {
+  float: right;
+}
+
+.custom .back::after { content: "SHARE"; }
+.custom .start::after { content: "OPTIONS"; }
+
+.custom .back.pressed,
+.custom .start.pressed {
+  filter: brightness(1.2);
+  transform: translateY(2px);
+  border-color: #ffe0f3;
+  background: #e84ca9;
+  color: #fff;
+  box-shadow: 0 0 16px #f254bb;
+}
+
+.custom .quadrant {
+  position: absolute;
+  top: 112px;
+  left: 434px;
+  width: 52px;
+  height: 7px;
+  border-radius: 5px;
+  background: #d54b9d;
+  box-shadow: 0 0 8px #ed72b788;
+}
+
+.custom .quadrant.p1 { background: #ff79bd; }
+.custom .quadrant.p2 { background: #be79f5; }
+.custom .quadrant.p3 { background: #fa477a; }
+
+/* Preserve the product photo and use the controls only as transparent input
+   hit areas, with a glow when pressed. */
+.custom .triggers {
+  top: 252px;
+  left: 0;
+  width: 920px;
+  height: 54px;
+}
+
+.custom .trigger {
+  position: absolute;
+  top: 6px;
+  width: 100px;
+  height: 40px;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  background: transparent;
+  opacity: 1;
+}
+
+.custom .trigger.left {
+  left: 290px;
+  float: none;
+}
+
+.custom .trigger.right {
+  left: 526px;
+  width: 86px;
+  float: none;
+}
+
+.custom .trigger.pressed {
+  border-color: #ff9bd5;
+  background: #e84ca944;
+  box-shadow: 0 0 18px #f254bb;
+}
+
+.custom .bumpers {
+  top: 350px;
+  left: 0;
+  width: 920px;
+  height: 200px;
+}
+
+.custom .abxy {
+  top: 0;
+  left: 0;
+  width: 920px;
+  height: 920px;
+}
+
+.custom .bumper,
+.custom .button {
+  width: 66px;
+  height: 66px;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: transparent;
+  font-size: 0;
+  text-shadow: none;
+}
+
+.custom .bumper.left {
+  top: 68px;
+  left: 694px;
+  transform: none;
+}
+
+.custom .bumper.right {
+  top: 18px;
+  left: 652px;
+  transform: none;
+}
+
+.custom .bumper.left::after,
+.custom .bumper.right::after {
+  content: "";
+}
+
+.custom .button.x { top: 408px; left: 540px; }
+.custom .button.y { top: 360px; left: 597px; }
+.custom .button.b { top: 421px; left: 632px; }
+.custom .button.a { top: 471px; left: 581px; }
+
+.custom .bumper.pressed,
+.custom .button.pressed {
+  border-color: #ffe0f3;
+  background: #e84ca944;
+  color: transparent;
+  box-shadow: 0 0 18px #f254bb, inset 0 0 8px #ffc8e9;
+}
+
+.custom .sticks {
+  top: 466px;
+  left: 292px;
+  width: 224px;
+  height: 80px;
+}
+
+.custom .stick {
+  width: 80px;
+  height: 80px;
+  border: 2px solid transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+.custom .stick.left { top: 0; left: 0; }
+.custom .stick.right { display: block; top: 0; left: 168px; }
+
+.custom .stick.pressed {
+  border-color: #ff9bd5;
+  background: #e84ca944;
+  box-shadow: 0 0 18px #f254bb;
+}
+
+.custom .dpad {
+  top: 335px;
+  left: 164px;
+  width: 150px;
+  height: 150px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.custom .face {
+  border: 2px solid transparent;
+  background: transparent;
+}
+
+.custom .face.up,
+.custom .face.down {
+  left: 54px;
+  width: 42px;
+  height: 52px;
+}
+
+.custom .face.up { top: 4px; }
+.custom .face.down { bottom: 4px; }
+
+.custom .face.left,
+.custom .face.right {
+  top: 54px;
+  width: 52px;
+  height: 42px;
+}
+
+.custom .face.left { left: 4px; }
+.custom .face.right { right: 4px; }
+
+.custom .face.pressed {
+  border-color: #ffe0f3;
+  background: #e84ca944;
+  box-shadow: 0 0 16px #f254bb;
+}
+
+.custom .arrows {
+  top: 365px;
+  left: 370px;
+  width: 176px;
+  height: 48px;
+}
+
+.custom .back,
+.custom .start {
+  width: 72px;
+  height: 34px;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  background: transparent;
+  color: transparent;
+  font-size: 0;
+}
+
+.custom .back::after,
+.custom .start::after {
+  content: "";
+}
+
+.custom .back.pressed,
+.custom .start.pressed {
+  border-color: #ff9bd5;
+  background: #e84ca944;
+  box-shadow: 0 0 16px #f254bb;
+}
+
+.custom .quadrant {
+  display: none;
+}
+
+/* The photo supplies the stick housing; this SVG cap moves inside its hit area. */
+.custom .stick.left {
+  overflow: visible;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: none;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.custom .stick.left:active {
+  cursor: grabbing;
+}
+
+.custom .stick-cap {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.custom .stick.left.pressed {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.custom .stick.left.pressed .stick-cap {
+  filter: drop-shadow(0 0 5px #f254bb88);
+}
